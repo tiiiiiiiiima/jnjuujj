@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedNotes — мед. записи и приёмы</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>🏥 MedNotes</h1>
+    <p>Управление пациентами, записями и историей обращений.</p>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>Новая запись</h2>
+      <form id="appointment-form">
+        <label>Пациент
+          <input required name="patient" placeholder="Иван Петров" />
+        </label>
+        <label>Врач
+          <input required name="doctor" placeholder="Терапевт" />
+        </label>
+        <label>Дата и время
+          <input required type="datetime-local" name="datetime" />
+        </label>
+        <label>Тип приёма
+          <select name="type">
+            <option>Первичный</option>
+            <option>Повторный</option>
+            <option>Консультация</option>
+            <option>Онлайн</option>
+          </select>
+        </label>
+        <label>Комментарий
+          <textarea name="note" rows="3" placeholder="Жалобы, симптомы, цель визита"></textarea>
+        </label>
+        <button type="submit">Сохранить запись</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Быстрый поиск</h2>
+      <input id="search" placeholder="Поиск по пациенту, врачу, комментарию" />
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <section class="card wide">
+      <h2>Список записей</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Пациент</th>
+            <th>Врач</th>
+            <th>Дата</th>
+            <th>Тип</th>
+            <th>Комментарий</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="appointments"></tbody>
+      </table>
+      <p id="empty-state" class="empty">Пока нет записей. Добавьте первую запись слева.</p>
+    </section>
+  </main>
+
+  <footer>
+    <small>Демо-проект. Данные хранятся локально в браузере (localStorage).</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
